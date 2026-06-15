@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>重燃明日疗法的发现引擎｜AI 与生命科学中文网页版</title>
+  <style>
+    :root {
+      --bg: #f6f9fb;
+      --paper: #ffffff;
+      --ink: #17202a;
+      --muted: #667085;
+      --line: #d9e4ea;
+      --blue: #0b6b8f;
+      --cyan: #13a8bd;
+      --teal: #0f766e;
+      --soft: #e9f7fb;
+      --soft2: #f0fbf8;
+      --warn: #fff7e6;
+      --shadow: 0 18px 45px rgba(18, 52, 76, 0.10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(19,168,189,0.18), transparent 32rem),
+        radial-gradient(circle at 85% 10%, rgba(11,107,143,0.12), transparent 28rem),
+        linear-gradient(180deg, #f8fcff 0%, var(--bg) 45%, #ffffff 100%);
+      line-height: 1.75;
+    }
+    a { color: var(--blue); }
+    .page { max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(246,249,251,0.84);
+      border-bottom: 1px solid rgba(217,228,234,0.8);
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { font-weight: 800; letter-spacing: -0.02em; color: #0f3140; }
+    .nav { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+    .nav a { text-decoration: none; color: #31566a; padding: 6px 10px; border-radius: 999px; }
+    .nav a:hover { background: var(--soft); }
+    .hero {
+      margin-top: 28px;
+      border-radius: 34px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(6,54,73,0.96), rgba(6,98,122,0.92) 52%, rgba(25,172,191,0.84));
+      color: white;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .hero:before {
+      content: "";
+      position: absolute; inset: -20% -10% auto auto;
+      width: 560px; height: 560px;
+      background: radial-gradient(circle, rgba(255,255,255,0.32), transparent 62%);
+      filter: blur(8px);
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; padding: 54px; }
+    .eyebrow { font-size: 14px; opacity: .86; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 14px; }
+    h1 { font-size: clamp(34px, 5vw, 64px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.06em; }
+    .subtitle { font-size: 20px; max-width: 760px; color: rgba(255,255,255,.90); margin: 0; }
+    .meta-card {
+      align-self: end;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 24px;
+      padding: 24px;
+    }
+    .meta-card div { margin: 8px 0; }
+    .section { margin-top: 46px; }
+    .section-title { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    h2 { font-size: clamp(26px, 3vw, 40px); line-height: 1.16; margin: 0; letter-spacing: -0.04em; }
+    h3 { font-size: 22px; margin: 0 0 10px; letter-spacing: -0.02em; }
+    h4 { margin: 0 0 8px; font-size: 17px; color: #0b516b; }
+    .kicker { color: var(--blue); font-weight: 800; letter-spacing: .08em; font-size: 13px; text-transform: uppercase; }
+    .card {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 10px 26px rgba(15, 49, 64, 0.06);
+    }
+    .summary {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; align-items: stretch;
+    }
+    .summary .lead { font-size: 18px; margin: 0; }
+    .highlight {
+      background: linear-gradient(135deg, var(--soft), #fff);
+      border-left: 5px solid var(--cyan);
+    }
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+      margin-top: 18px;
+    }
+    .metric {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      min-height: 132px;
+    }
+    .metric .num { font-size: 31px; font-weight: 850; color: var(--blue); letter-spacing: -0.04em; }
+    .metric .label { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .pill { background: var(--soft); color: #0d5367; border: 1px solid #c9edf4; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .flow {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      counter-reset: step;
+    }
+    .flow .step {
+      background: linear-gradient(180deg, #fff, #f5fcff);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      position: relative;
+    }
+    .flow .step:before {
+      counter-increment: step;
+      content: counter(step);
+      display: inline-grid; place-items: center;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--blue); color: #fff; font-weight: 800; margin-bottom: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 16px; background: #fff; }
+    th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #edf8fb; color: #17495b; font-size: 14px; }
+    tr:last-child td { border-bottom: 0; }
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline:before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: #b9dde7; }
+    .tl-item { position: relative; margin: 0 0 20px; }
+    .tl-item:before { content: ""; position: absolute; left: -25px; top: 7px; width: 12px; height: 12px; background: var(--cyan); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px #b9dde7; }
+    .quote {
+      font-size: 20px;
+      font-weight: 750;
+      line-height: 1.55;
+      color: #0f4054;
+      background: linear-gradient(135deg, #f3fbfd, #fff);
+    }
+    .usecase { display: grid; grid-template-columns: 82px 1fr; gap: 18px; align-items: start; }
+    .avatar {
+      width: 82px; height: 82px; border-radius: 22px;
+      background: linear-gradient(135deg, #cfeff6, #f1fbfd);
+      display: grid; place-items: center;
+      font-weight: 900; color: var(--blue); font-size: 22px;
+      border: 1px solid #c5eaf2;
+    }
+    .tag { display: inline-block; margin-bottom: 10px; color: var(--teal); font-weight: 800; font-size: 13px; }
+    .policy-card { background: linear-gradient(180deg, #fff, #f8fdfb); }
+    .footer {
+      margin-top: 54px;
+      padding: 28px;
+      border-radius: var(--radius);
+      color: #44616d;
+      background: #eef6f9;
+      font-size: 14px;
+    }
+    .print-note { display: none; }
+    @media (max-width: 920px) {
+      .hero-grid, .summary, .grid-2, .grid-3, .flow { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-grid { padding: 34px; }
+      .nav { display: none; }
+    }
+    @media (max-width: 560px) {
+      .page { padding: 22px 14px 60px; }
+      .metrics { grid-template-columns: 1fr; }
+      .usecase { grid-template-columns: 1fr; }
+      .hero-grid { padding: 28px; }
+      h1 { font-size: 34px; }
+    }
+    @media print {
+      body { background: white; }
+      .topbar { position: static; }
+      .card, .hero { box-shadow: none; }
+      .print-note { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">AI × 生命科学中文网页版</div>
+      <nav class="nav">
+        <a href="#summary">摘要</a>
+        <a href="#tools">新工具</a>
+        <a href="#crisis">生产力危机</a>
+        <a href="#frontier">AI前沿</a>
+        <a href="#cases">案例</a>
+        <a href="#policy">政策建议</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">OpenAI · April 2026</div>
+          <h1>重燃明日疗法的发现引擎</h1>
+          <p class="subtitle">为什么人工智能（AI）对生命科学至关重要：从基因组学、蛋白结构预测、基因编辑到自动化实验室，AI 正在把生命科学重新推向跨学科融合。</p>
+        </div>
+        <aside class="meta-card">
+          <div><strong>原文标题：</strong>Reigniting the Discovery Engine for Tomorrow’s Cures</div>
+          <div><strong>副标题：</strong>Why AI Matters for the Life Sciences</div>
+          <div><strong>核心命题：</strong>AI 应被视为生命科学的新型科学仪器，而不仅是效率工具。</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="summary" class="section summary">
+      <div class="card highlight">
+        <div class="kicker">中文摘要</div>
+        <p class="lead">报告指出，生命科学是过去一个世纪改善人类福祉最重要的应用科学之一，但其发现引擎正在明显放慢：药物研发成本持续上升、临床试验周期拉长、跨学科知识壁垒加深。AI 的意义不只在于单点工具提效，而在于把基因组读写、分子预测、自动化实验、临床试验优化和跨领域知识翻译连接起来，形成“读取生命信息—计算预测—写入干预—自动验证”的新发现循环。</p>
+        <p>报告同时通过患者驱动医学、罕见病基因组解释、老药新用、AI 辅助科研、AI 原生生物技术公司以及模型到实验室的自动化设计等案例，展示 AI 已经在生命科学实践中产生可观察影响。政策层面，报告建议开放并安全连接生命科学数据，把前沿 AI 访问能力作为共享科研资源，建设从算力、芯片、能源到实验室和临床试验能力的物理基础设施，并系统提升下一代科学家与生命科学从业者的 AI 能力。</p>
+      </div>
+      <div class="card quote">
+        生命科学的问题并不认识学科边界；AI 的深层价值，是让团队重新跨越这些边界，在更短时间内把相邻领域的知识转化为可验证的实验与治疗路径。
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <div>
+          <div class="kicker">Key numbers</div>
+          <h2>报告中的关键数据</h2>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="num">1/3</div><div class="label">1900 年，美国约三分之一死亡由传染病造成。</div></div>
+        <div class="metric"><div class="num">1.54亿</div><div class="label">过去 50 年，针对 14 种病原体的疫苗估计挽救 1.54 亿人生命。</div></div>
+        <div class="metric"><div class="num">≈20万</div><div class="label">每周约 20 万全球用户依赖 ChatGPT 完成研究生级或专业生命科学工作。</div></div>
+        <div class="metric"><div class="num">74%</div><div class="label">癌症、心脏病、卒中、糖尿病等非传染性疾病占全球死亡的 74%。</div></div>
+        <div class="metric"><div class="num">80倍</div><div class="label">自 1950 年以来，每十亿美元通胀调整研发投入对应的新药批准数量下降约 80 倍。</div></div>
+        <div class="metric"><div class="num">12–15年</div><div class="label">从研究到药物获批的完整路径通常需要 12 到 15 年。</div></div>
+        <div class="metric"><div class="num">7.9%</div><div class="label">进入 I 期临床的药物，最终获批比例约为 7.9%。</div></div>
+        <div class="metric"><div class="num">&gt;2亿</div><div class="label">AlphaFold 2 之后发布了超过 2 亿个蛋白结构预测。</div></div>
+      </div>
+    </section>
+
+    <section id="tools" class="section grid-2">
+      <div class="card">
+        <div class="kicker">Introduction</div>
+        <h2>生命科学曾经如何改变人类处境</h2>
+        <p>如果以“挽救生命、减少痛苦、增加寿命”衡量，生命科学对人类福祉的贡献超过任何其他应用科学分支。1900 年时，肺炎、结核病和腹泻类疾病仍是美国主要死因，轻微割伤可能发展为致命败血症，战争中的感染伤口甚至比战斗本身夺走更多生命。</p>
+        <p>随后一个世纪，抗生素和疫苗彻底改变了人类处境。青霉素在 20 世纪 40 年代大规模部署后，抗生素挽救了数亿生命；1940 至 1960 年代的抗生素发现黄金期贡献了今天仍在使用的近三分之二药物类别。天花曾在 20 世纪杀死 3 亿人，最终被消灭；全球平均预期寿命提高了 30 年以上。</p>
+      </div>
+      <div class="card">
+        <div class="kicker">New threshold</div>
+        <h2>从“看见身体”到“编程生命”</h2>
+        <p>医学史上的每一次门槛跨越，都扩大了医生可理解和可干预的范围。维萨里（Vesalius）在 1543 年使人体在器官层面变得可读；19 世纪中期的细胞学说说明疾病最终是细胞功能失调，必须在细胞层面治疗。</p>
+        <p>今天，生命科学正在跨过新的门槛：细胞由代码支配，生物学进入基因组与计算时代。2003 年完成的人类基因组计划耗资约 30 亿美元，而今天测序成本已下降七个数量级，达到每个基因组几百美元。DNA 成为可以工业化读取、边际成本极低的四字母数字代码。</p>
+        <div class="pill-row">
+          <span class="pill">可读 Readable</span>
+          <span class="pill">可写 Writable</span>
+          <span class="pill">可计算 Computable</span>
+          <span class="pill">可编程 Programmable</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="crisis" class="section">
+      <div class="section-title">
+        <div>
+          <div class="kicker">Productivity crisis</div>
+          <h2>为什么突破正在放缓</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Eroom 定律：更强技术能力没有转化为同等疗法产出</h3>
+          <p>Scannell 等人提出“Eroom 定律”（Eroom’s Law），即摩尔定律的反面：以每十亿美元通胀调整研发投入获得的新药批准数衡量，生物医学研发生产率自 1950 年以来下降约 80 倍。每个获批药物的开发成本从 1960 年代约 500 万美元上升到今天约 26 亿美元。</p>
+          <p>这种下降发生在多个技术指标大幅改善的背景下：组合化学能力提高约 800 倍，DNA 测序能力提高约 10 亿倍，健康研发占总支出的比例也约增加三倍。技术力量扩张了，但疗法产出并未同步增长。</p>
+          <table>
+            <tr><th>环节</th><th>报告中的观察</th></tr>
+            <tr><td>药物开发成本</td><td>约每 9 年翻倍。</td></tr>
+            <tr><td>创新药临床开发中位周期</td><td>约 8.3 年。</td></tr>
+            <tr><td>研究到获批完整路径</td><td>约 12 至 15 年。</td></tr>
+            <tr><td>FDA 审评时间</td><td>自 1992 年以来从 26.6 个月降至 9.9 个月，说明真正瓶颈更多在临床管线。</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h3>“大黑暗化”：知识负担与过度专业化</h3>
+          <p>报告引用 Bloom 等人的研究指出，不只是制药行业，跨行业研究努力在上升，而每位研究者的生产率在显著下降。美国研究生产率自 1930 年代以来下降 41 倍。结构性原因在于知识累积后，每代科学家必须花更多时间训练，却只能更狭窄地专业化。</p>
+          <p>哲学家 Elijah Millgram 将这种状态称为“大黑暗化”（The Great Endarkenment）：过度专业化不仅提高协同成本，还造成相邻学科之间的相互不可理解。生命科学的关键问题常常跨越基因、细胞、组织、器官和个体尺度，单一专业视角难以覆盖完整因果链。</p>
+          <div class="quote card" style="box-shadow:none; margin-top:14px;">过去的博学者把多门学科装进一个头脑；20 世纪的研究团队依靠协作整合知识；AI 增强团队则可能让机器承担部分跨学科翻译工作。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <div>
+          <div class="kicker">ChatGPT and life sciences</div>
+          <h2>ChatGPT 在生命科学中的使用画像</h2>
+        </div>
+      </div>
+      <div class="card">
+        <p>报告称，每周约有 20 万全球用户依赖 ChatGPT 完成研究生级或专业生命科学工作。其中大部分集中在文献综述：约 75% 的已识别生命科学用户使用 ChatGPT 查找、综合与比较科学文献；约 25% 使用它支持分析。以下份额均为近似值。</p>
+        <table>
+          <tr><th>维度</th><th>排名</th></tr>
+          <tr><td>生命科学使用份额最高的国家</td><td>1. 美国；2. 印度；3. 英国；4. 韩国；5. 德国</td></tr>
+          <tr><td>生命科学使用份额最高的美国州</td><td>1. 加利福尼亚；2. 纽约；3. 得克萨斯；4. 马萨诸塞；5. 伊利诺伊</td></tr>
+          <tr><td>按每周平均活跃用户占比计算的国家</td><td>1. 新加坡；2. 韩国；3. 美国；4. 英国；5. 加拿大</td></tr>
+          <tr><td>按每周平均活跃用户占比计算的美国州</td><td>1. 佛蒙特；2. 缅因；3. 马萨诸塞；4. 新罕布什尔；5. 加利福尼亚</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="frontier" class="section">
+      <div class="section-title">
+        <div>
+          <div class="kicker">AI at the frontier</div>
+          <h2>生命科学前沿：AI 已经产生实质结果</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>蛋白结构与分子预测</h3>
+          <p>2020 年，DeepMind 的 AlphaFold 2 解决了蛋白结构预测这一持续 50 年的重大挑战，并随后发布超过 2 亿个结构预测。如果用实验方式完成，可能需要数亿研究者年。AlphaFold 被引用超过 2 万次，其背后的工作获得 2024 年诺贝尔化学奖认可。</p>
+          <p>一项 2025 年大型影响研究显示，基于 AlphaFold 2 的研究者提交实验蛋白结构的速度比可比同行高约 45% 至 49%，且有更高新颖性证据；与 AlphaFold 2 相关的论文被临床文章引用的可能性约为两倍。2024 年发布的 AlphaFold 3 将能力扩展到蛋白质、DNA、RNA 和类药小分子等主要生物分子的结构与相互作用，并在药物—靶点结合预测上优于最佳物理工具。</p>
+        </div>
+        <div class="card">
+          <h3>基因编辑：从 CRISPR 到可编程生物学</h3>
+          <p>CRISPR-Cas9 由 Doudna 和 Charpentier 于 2012 年展示，通过改造细菌免疫系统，使其能够在指定位置切割 DNA，让基因组变得可写。首个 CRISPR 疗法于 2023 年底获 FDA 批准，用于镰状细胞病；癌症、狼疮、HIV 和遗传性失明等方向也已进入临床试验。</p>
+          <p>更广泛的工具箱正在形成：David Liu 于 2016 年开发的碱基编辑（base editing）可在不切断双链的情况下改变单个 DNA 字母；2019 年提出的先导编辑（prime editing）可利用 RNA 模板改写更长序列。表观遗传编辑（epigenetic editing）则可以在不改变 DNA 序列的情况下调高或调低基因表达；在动物模型中，单次靶向 PCSK9 基因的给药使 LDL 胆固醇降低约 70%。</p>
+        </div>
+        <div class="card">
+          <h3>自动驾驶实验室：压缩发现循环</h3>
+          <p>新一类“自动驾驶实验室”把 AI 与机器人自动化结合起来，使科学实验的完整循环——假设生成、实验设计、执行、分析和迭代——能够持续、以机器速度运行。这类系统将“设计—制造—测试—学习”（design-make-test-learn）循环从数月压缩到数天。</p>
+          <p>Insilico Medicine 报告称，其用 AI 在特发性肺纤维化中识别靶点，并在 18 个月内提出临床前候选物，随后将 AI 发现和 AI 设计项目在不到 30 个月内推进到 I 期临床。Exscientia 在不到 12 个月内产生了首个进入人体临床试验的 AI 设计分子。LabGenius、Recursion 等公司也在构建结合机器学习、实验迭代和大规模生物数据的自动化药物发现工作流。</p>
+        </div>
+        <div class="card">
+          <h3>临床试验：攻击真正瓶颈</h3>
+          <p>临床试验是药物研发中最长、成本最高、失败率最高的环节。AI 正开始直接介入试验设计、合格患者识别、患者分层、实时安全信号监测，以及预测哪些试验组可能早期失败。报告引用的一项分析估计，这类工具可能使临床阶段时间线缩短超过 20%。</p>
+          <p>监管机构也在适应这一变化：2025 年 12 月，FDA 认定首个 AI 药物开发工具 AIM-NASH 可用于临床试验中的肝病评估；2025 年 5 月，FDA 开始在自身审评流程中部署 AI，并发布面向申办方的风险导向指南。截至 2023 年底，AI 原生生物技术公司及其药企伙伴已将 75 个分子推进临床，其中 67 个仍在进行中的试验里；截至 2025 年中，尚无 AI 发现或 AI 设计药物完成 III 期临床。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="kicker">AI as translator</div>
+        <h2>AI 作为翻译器：逆转“大黑暗化”</h2>
+        <p>报告认为，AI 对生命科学最深层的影响可能不是某个特定工具，而是结构性的。过度专业化之所以产生孤岛，是因为没有个体能够吸收足够多的相邻知识并看见连接。AI 系统可以同时在多个学科的文献、数据和方法上训练，在实践中成为跨领域的共享认知底座。</p>
+        <div class="flow" style="margin-top:18px;">
+          <div class="step"><h4>降低等待</h4><p>AlphaFold 将结构生物学在相邻领域造成的等待，从数月级专业流程降到可由联网研究者分钟级获得预测。</p></div>
+          <div class="step"><h4>降低门槛</h4><p>遗传学家可以预测突变效应，而不必成为生物物理学家；药物设计者可以筛选数十亿候选物，而不必拥有化学实验室。</p></div>
+          <div class="step"><h4>降低协同成本</h4><p>每一次 AI 介入都在移除一个协调障碍，是对 Millgram 所说“大黑暗化”的小规模逆转。</p></div>
+          <div class="step"><h4>增强团队</h4><p>AI 增强团队通过机器承担部分跨域翻译任务，使团队更快推进研究问题，而不是试图恢复 19 世纪式的博学者条件。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="section">
+      <div class="section-title">
+        <div>
+          <div class="kicker">Use case profiles</div>
+          <h2>应用案例：AI 如何跨过生命科学中的现实障碍</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card usecase">
+          <div class="avatar">VS</div>
+          <div>
+            <span class="tag">患者驱动医学</span>
+            <h3>Sid Sijbrandij 与 Valius：罕见癌症中的动态治疗线索</h3>
+            <p>当 Sid Sijbrandij 的罕见骨肉瘤复发且标准治疗耗尽时，他的团队整合影像、每月血液检测、免疫监测、RNA 测序、单细胞数据和专家复核。ChatGPT 帮助团队撰写连接性代码、跨大量主题做深度研究，并把新结果转化为下一次专家讨论的问题。</p>
+            <p>Sid 与 Jacob Stern、Edward Larkin 创立 Valius Sciences，希望为罕见癌症患者提供更深入的分子读取。公司前 8 个月分析了 15 个客户肿瘤，并在每个案例中找到医生可能追求的可操作治疗线索；4 位客户已经进入单患者 IND 路径。</p>
+          </div>
+        </div>
+        <div class="card usecase">
+          <div class="avatar">G</div>
+          <div>
+            <span class="tag">基因组对话</span>
+            <h3>Sequencing.com：让家庭在找到专家前就理解基因组</h3>
+            <p>Sequencing.com 使基因组测序在家庭找到合适专家之前就变得有用。报告讲述了 Kate 的女儿 Ellen 的罕见病诊断之路：出生体重低、小头畸形、肌张力低，后来出现发育迟缓；多项检查仍无明确解释。</p>
+            <p>Kate 通过 Sequencing.com 自费进行消费者直面基因组测序，平台发现 CTNNB1 相关结果，指向一种罕见神经发育障碍。随后正式遗传评估和临床外显子测序确认了诊断。Sequencing.com 现在在更广泛的 AI 平台中使用 ChatGPT，把复杂基因组发现转化为通俗报告和对话式支持。</p>
+          </div>
+        </div>
+        <div class="card usecase">
+          <div class="avatar">OA</div>
+          <div>
+            <span class="tag">老药新用</span>
+            <h3>Dr. Oral Alpan：寻找 FDA 已批准药物的新用途</h3>
+            <p>免疫学家 Oral Alpan 使用 GPT-5 Pro 为缺乏可靠疗法的疾病寻找 FDA 已批准药物的新用途。工作起点是一位严重湿疹患者，同时患有食物蛋白诱导性小肠结肠炎综合征（FPIES）。患者使用 dupilumab 治疗湿疹后，意外发现此前会引发严重反应的小麦不再导致症状。</p>
+            <p>在相关发现进入文献前，Alpan 的同事 Derya Unutmaz 将去标识化病例提供给 GPT-5 Pro，模型把 dupilumab 排在第一位，并识别可能出现副作用的患者画像。Alpan 之后通过 IRB 批准的体外血液检测研究，把去标识化结果反馈给 ChatGPT，以迭代假设、缩小适合患者亚群并指导下一轮实验。</p>
+          </div>
+        </div>
+        <div class="card usecase">
+          <div class="avatar">AM</div>
+          <div>
+            <span class="tag">日常科研协作者</span>
+            <h3>Anton Maximov：跨方法整合的 AI 助手</h3>
+            <p>Scripps Research 的 Anton Maximov 实验室展示了 AI 如何帮助科学家同时整合多种方法和学科。他的神经科学研究横跨遗传学、测序、生物化学、光学成像、三维电子显微镜、电生理和行为学。</p>
+            <p>在一篇 2025 年 Science 论文中，专门的 AI 图像分析让大型 3D-EM 重建变得可行；若靠人工可能需要数年。ChatGPT 则承担不同但重要的角色：编辑、代码助手、文献综合工具和思考伙伴，帮助研究者在相邻文献之间快速移动，同时保持完整研究问题的视野。</p>
+          </div>
+        </div>
+        <div class="card usecase">
+          <div class="avatar">CH</div>
+          <div>
+            <span class="tag">社区智能</span>
+            <h3>Nasha Fitter 与 Citizen Health：罕见病家庭作为知识网络</h3>
+            <p>Nasha Fitter 的女儿 Amara 被诊断为 FOXG1 综合征后，她帮助建设了该领域缺失的研究基础设施。她共同创立的 Citizen Health 让罕见病家庭能够汇集病历、提取临床重要细节、实时记录症状与就诊，并基于自身数据、医学知识和相似患者经验提问。</p>
+            <p>在家庭护理中，这帮助 Nasha 将 Amara 的胃肠疼痛与低肌张力、难消化食物联系起来；在研究中，Citizen 从病历中提取的历史症状数据将作为 FOXG1 试验的比较组，并已在研究设计上与 FDA 达成一致。ChatGPT 帮助 Citizen 把更好照护与证据生成连接起来。</p>
+          </div>
+        </div>
+        <div class="card usecase">
+          <div class="avatar">J</div>
+          <div>
+            <span class="tag">小团队快速走向临床</span>
+            <h3>Junevity：围绕 AI 构建的精益生物技术团队</h3>
+            <p>Junevity 由 Janine Sengstack、Rob Cahill 和 John Hoekman 联合创立，团队约 15 人及核心顾问，专长重叠很少。其领先项目 JUN_01 是面向 2 型糖尿病的 siRNA 疗法，公司计划最早在 2026 年第四季度推进临床试验。</p>
+            <p>公司从第一天起围绕 AI 构建，使其能够以远低于传统成本的方式接近临床阶段。对 Junevity 而言，AI 更像一种“工作语言”而不仅是发现引擎：它帮助临床、毒理、监管和靶点发现等角色保持同步，而无需每个问题都通过另一位专家转交。</p>
+          </div>
+        </div>
+        <div class="card usecase" style="grid-column: 1 / -1;">
+          <div class="avatar">ML</div>
+          <div>
+            <span class="tag">模型到实验室</span>
+            <h3>Ginkgo Bioworks 与 Retro Biosciences：模型—实验闭环的生物设计</h3>
+            <p>Ginkgo Bioworks 将 GPT-5 连接到用于无细胞蛋白合成的云实验室。模型提出反应条件，实验室执行，结果返回，下一轮再基于测量结果规划。六轮实验测试了超过 36,000 种条件，并使蛋白生产成本降低 40%。</p>
+            <p>Retro Biosciences 则把类似闭环用于细胞重编程。OpenAI 生成 OSKM 因子候选变体，Retro 通过实验测试。在两个合作中，流程都遵循同一序列：模型设计、物理实验、测量结果、修正设计。实验室科学家用 AI 缩短了从想法到下一次实验之间的距离。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="policy" class="section">
+      <div class="section-title">
+        <div>
+          <div class="kicker">Policy</div>
+          <h2>政策建议：把 AI 当作新的科学仪器</h2>
+        </div>
+      </div>
+      <div class="card highlight">
+        <p>报告认为，AI 正把生命科学推回一种多学科融合状态：基因组学把遗传代码转化为数字信息流；CRISPR、碱基编辑、先导编辑和表观遗传编辑使代码变得可写且逐步可编程；在大规模生物数据上训练的 AI 系统开始解释这种复杂性；机器人自动化则闭合计算与湿实验验证之间的循环。</p>
+        <p>由此产生的复合循环是：读取基因组、计算预测、写入变化、在自动化实验室中验证。政策应把生命科学中的 AI 视为新科学仪器，并扩大支撑这一循环的关键投入：数据、算力、基础设施和人才。</p>
+      </div>
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="card policy-card">
+          <h3>1. 开放并安全连接生命科学数据</h3>
+          <p>政策制定者应让高价值科学和医疗数据更适合 AI 驱动发现：促进机器可读访问，减少信息阻断，并把数据可携性从传统电子健康记录扩展到实验室结果、药房数据、可穿戴与家庭监测数据、照护协调信息。</p>
+          <p>目标是让患者、研究者和授权机构能够把碎片化信息汇聚为诊断、试验匹配和发现所需的可用上下文。同时，这种开放必须与强隐私保护相结合，包括对敏感数据去标识化，以及严格限制敏感健康数据用于模型训练。</p>
+        </div>
+        <div class="card policy-card">
+          <h3>2. 把前沿 AI 访问权作为共享国家科研资源</h3>
+          <p>为了帮助科学共同体推进 AI 赋能生命科学研究，应为大学、国家实验室和非营利研究机构提供持续访问先进 AI 系统的能力，用于实验与验证。</p>
+          <p>公共—私营研究伙伴关系应作为补充，建立新的协作机制，把 AI 实验室、学术研究者和使命驱动的科研机构组合起来，共同攻克生物学、药物发现及相邻领域中的重大问题。</p>
+        </div>
+        <div class="card policy-card">
+          <h3>3. 建设物理技术栈</h3>
+          <p>AI 可以加速靶点发现、分子设计和试验优化，但如果缺少测试、验证和规模化模型产物的物理能力，这些收益会停滞。政策应把能源、算力、芯片、实验室自动化、临床前测试能力、生物制造和现代临床试验基础设施视为连接在一起的创新栈。</p>
+          <p>这意味着投资 AI 基础设施枢纽，简化高容量计算的许可流程，并扩展实验和试验能力，把有前景的模拟实验推进到真实世界验证。</p>
+        </div>
+        <div class="card policy-card">
+          <h3>4. 提升下一代科学家与生命科学从业者的 AI 能力</h3>
+          <p>生命科学将越来越奖励能够跨越生物学、代码、统计、自动化和证据生成的人才。政策应支持各教育层级的再培训与能力提升，扩大认证项目、学徒制和社区化 AI 培训。</p>
+          <p>战略目标不是让少数专家独占 AI 增强科学的收益，而是扩大能够使用 AI 工具加速发现的人群范围。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="kicker">Conclusion</div>
+        <h2>结论：发现引擎的重启，不只是算法问题</h2>
+        <p>报告的核心判断是，AI 正在生命科学中扮演“发现引擎”的新部件。它能够处理文献与数据、连接相邻学科、预测分子与基因编辑结果、驱动自动化实验室迭代，并在临床试验中优化设计与患者匹配。但要让这些能力真正转化为疗法，需要数据可用、算力可及、实验与临床基础设施到位，以及科学家和从业者具备跨学科使用 AI 的能力。</p>
+        <p>因此，生命科学中的 AI 不应被理解为单个产品或辅助聊天工具，而应被视为一种新型科研基础设施：它把可读、可写、可计算的生命信息组织成可执行的发现循环，并可能让团队重新获得跨学科整合能力。</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>来源说明：</strong>本网页为对英文报告《Reigniting the Discovery Engine for Tomorrow’s Cures: Why AI Matters for the Life Sciences》的中文翻译与结构化整理。专有名词首次出现时保留英文括注；个别段落为便于网页阅读进行了合并、分区与标题化处理，核心意思与原报告逻辑保持一致。
+      <div class="print-note">打印提示：本页面已适配打印，可直接保存为 PDF。</div>
+    </footer>
+  </main>
+</body>
+</html>
